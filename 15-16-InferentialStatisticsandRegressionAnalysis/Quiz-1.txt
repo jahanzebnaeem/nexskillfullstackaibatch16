@@ -1,0 +1,8 @@
+1. We have a grocery store having multiple items to sell. Mainly we are focusing on snaks and parashable items like chips, buists, bread, butter, milk and soft drinks. We are focusing on the sale data of this store.
+2. Create an excel file having 500 values
+3. Columns 5 = Name, type, stock, sale date, item quantity
+4. out of 500 values 5 values of each colum are missing but they all cannot be for the same data row.
+4. Import the excel file to your code
+5. Create a data frame
+6. Cate to the missing values
+7. Need to analyse the sales of each item and come to concluse which item sells best and on which day of week. 
