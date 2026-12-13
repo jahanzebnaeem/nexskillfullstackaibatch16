@@ -6,8 +6,11 @@ df = pd.DataFrame({
     "price_thousands": [120, 145, 160, 180, 205, 220, 245, 260],
 })
 
+# Linear regression with one independent variable
 X = df[["area_m2"]]
+# print(X)
 y = df["price_thousands"]
+# print(y)
 model = LinearRegression()
 model.fit(X, y)
 print("Intercept:", model.intercept_)
