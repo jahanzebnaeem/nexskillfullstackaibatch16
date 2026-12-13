@@ -9,3 +9,9 @@
 
 Final Submission Time = 3 PM.
 Date = Dec 13, 2026
+Submission
+DM me the following files
+1. Data file in excel and any other supporting files.
+2. Code with all the logic for analysis.
+3. Word file to explain what are the most sold products and on which days. 
+If you have data of multiple months then explain against each month.
