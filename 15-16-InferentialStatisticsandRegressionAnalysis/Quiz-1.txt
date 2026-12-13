@@ -6,3 +6,6 @@
 5. Create a data frame
 6. Cate to the missing values
 7. Need to analyse the sales of each item and come to concluse which item sells best and on which day of week. 
+
+Final Submission Time = 3 PM.
+Date = Dec 13, 2026
