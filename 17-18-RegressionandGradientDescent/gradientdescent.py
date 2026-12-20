@@ -57,3 +57,32 @@ plt.ylabel("y")
 plt.title("Linear Regression Trained from Scratch")
 plt.legend()
 plt.show()
+
+# 7. Experiment with different learning rates
+learning_rates = [0.001, 0.05, 0.5]
+plt.figure(figsize=(9, 5))
+
+for lr in learning_rates:
+    w, b = 0.0, 0.0
+    losses = []
+
+    for epoch in range(300):
+        pred = w * X + b
+        error = pred - y
+        dw = np.mean(error * X)
+        db = np.mean(error)
+
+        cost = np.mean(error ** 2) / 2
+        losses.append(cost)
+
+        w -= lr * dw
+        b -= lr * db
+
+    plt.plot(losses, label=f"Learning rate = {lr}")
+    print(f"lr={lr}: final cost={losses[-1]:.3f}")
+
+plt.xlabel("Iteration")
+plt.ylabel("Cost")
+plt.title("Effect of Learning Rate")
+plt.legend()
+plt.show()
