@@ -86,3 +86,53 @@ plt.ylabel("Cost")
 plt.title("Effect of Learning Rate")
 plt.legend()
 plt.show()
+
+# 8. Compare batch, stochastic, and mini-batch gradient descent
+def train_gradient_descent(X, y, method="batch",
+                           lr=0.05, epochs=100,
+                           batch_size=16, seed=42):
+    rng = np.random.default_rng(seed)
+    w, b = 0.0, 0.0
+    m = len(X)
+    losses = []
+    updates_per_epoch = []
+
+    for epoch in range(epochs):
+        order = rng.permutation(m)
+
+        if method == "batch":
+            batches = [order]
+        elif method == "sgd":
+            batches = [order[i:i+1] for i in range(m)]
+        elif method == "mini-batch":
+            batches = [
+                order[i:i+batch_size]
+                for i in range(0, m, batch_size)
+            ]
+        else:
+            raise ValueError("Choose batch, sgd, or mini-batch")
+
+        for idx in batches:
+            xb = X[idx]
+            yb = y[idx]
+            error = w * xb + b - yb
+
+            dw = np.mean(error * xb)
+            db = np.mean(error)
+
+            w -= lr * dw
+            b -= lr * db
+
+        updates_per_epoch.append(len(batches))
+        epoch_cost = np.mean((w * X + b - y) ** 2) / 2
+        losses.append(epoch_cost)
+
+    return w, b, losses, updates_per_epoch
+
+for method in ["batch", "sgd", "mini-batch"]:
+    w, b, losses, updates = train_gradient_descent(
+        X, y, method=method, lr=0.05, epochs=100, batch_size=16
+    )
+    print(method,
+          "| final cost:", round(losses[-1], 3),
+          "| updates per epoch:", updates[0])
