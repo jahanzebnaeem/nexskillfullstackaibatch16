@@ -9,13 +9,13 @@ from sklearn.metrics import mean_squared_error
 # Create a curved relationship with random noise
 rng = np.random.default_rng(7)
 X = np.linspace(-3, 3, 60).reshape(-1, 1)
-y = 1.5 * X.ravel()**2 + X.ravel() + rng.normal(0, 2.5, 60)
+y = 1.5 * X.ravel()**2 + X.ravel() + rng.normal(0, 5, 60)
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.30, random_state=7
 )
 
-degrees = [1, 2, 5, 12]
+degrees = [1, 2, 3, 5, 8, 12]
 x_grid = np.linspace(-3, 3, 300).reshape(-1, 1)
 
 plt.figure(figsize=(10, 6))
