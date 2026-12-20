@@ -41,3 +41,9 @@ print("Learned weight:", round(w, 3))
 print("Learned bias:", round(b, 3))
 print("Final cost:", round(loss_history[-1], 3))
 
+# 5. Plot cost reduction
+plt.plot(loss_history)
+plt.xlabel("Iteration")
+plt.ylabel("Cost")
+plt.title("Batch Gradient Descent — Loss Curve")
+plt.show()
