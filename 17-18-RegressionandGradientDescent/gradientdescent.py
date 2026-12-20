@@ -47,3 +47,13 @@ plt.xlabel("Iteration")
 plt.ylabel("Cost")
 plt.title("Batch Gradient Descent — Loss Curve")
 plt.show()
+
+# 6. Plot fitted line against observations
+plt.scatter(X_raw, y, label="Observed data")
+X_scaled = (X_raw - x_mean) / x_std
+plt.plot(X_raw, w * X_scaled + b, label="Learned line")
+plt.xlabel("X")
+plt.ylabel("y")
+plt.title("Linear Regression Trained from Scratch")
+plt.legend()
+plt.show()
