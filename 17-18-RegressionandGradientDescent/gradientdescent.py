@@ -19,3 +19,25 @@ epochs = 1000
 m = len(X)
 loss_history = []
 
+# 4. Batch Gradient Descent
+for epoch in range(epochs):
+    # Predict
+    y_pred = w * X + b
+
+    # Calculate errors and cost
+    errors = y_pred - y
+    cost = np.sum(errors ** 2) / (2 * m)
+    loss_history.append(cost)
+
+    # Calculate gradients
+    dw = np.sum(errors * X) / m
+    db = np.sum(errors) / m
+
+    # Update parameters
+    w = w - learning_rate * dw
+    b = b - learning_rate * db
+
+print("Learned weight:", round(w, 3))
+print("Learned bias:", round(b, 3))
+print("Final cost:", round(loss_history[-1], 3))
+
